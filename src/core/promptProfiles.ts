@@ -12,7 +12,10 @@ export const DEFAULT_PROMPT_PROFILE: PromptProfile = {
 };
 
 export function getPromptProfiles(): PromptProfile[] {
-  return [DEFAULT_PROMPT_PROFILE, ...parseStoredPromptProfiles(getPref("promptProfiles"))];
+  return [
+    DEFAULT_PROMPT_PROFILE,
+    ...parseStoredPromptProfiles(getPref("promptProfiles")),
+  ];
 }
 
 export function getPromptProfile(profileId?: string): PromptProfile {
@@ -41,10 +44,8 @@ export function parseStoredPromptProfiles(value: unknown): PromptProfile[] {
       if (!entry || typeof entry !== "object") continue;
       const profile = entry as Record<string, unknown>;
       const id = typeof profile.id === "string" ? profile.id.trim() : "";
-      const name =
-        typeof profile.name === "string" ? profile.name.trim() : "";
-      const prompt =
-        typeof profile.prompt === "string" ? profile.prompt : "";
+      const name = typeof profile.name === "string" ? profile.name.trim() : "";
+      const prompt = typeof profile.prompt === "string" ? profile.prompt : "";
       if (!id || seenIds.has(id) || !name) continue;
       seenIds.add(id);
       profiles.push({ id, name, prompt });
@@ -60,7 +61,10 @@ export function serializeStoredPromptProfiles(
 ): string {
   return JSON.stringify(
     profiles
-      .filter((profile) => !profile.builtIn && profile.id !== DEFAULT_PROMPT_PROFILE_ID)
+      .filter(
+        (profile) =>
+          !profile.builtIn && profile.id !== DEFAULT_PROMPT_PROFILE_ID,
+      )
       .map((profile) => ({
         id: profile.id,
         name: profile.name.trim(),

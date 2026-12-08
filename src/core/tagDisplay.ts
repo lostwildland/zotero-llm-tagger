@@ -8,8 +8,9 @@ export function normalizeDisplayTags(
   const unique = new Set<string>();
 
   for (const tagLike of tags) {
-    const tag = (typeof tagLike === "string" ? tagLike : tagLike.tag || "")
-      .trim();
+    const tag = (
+      typeof tagLike === "string" ? tagLike : tagLike.tag || ""
+    ).trim();
     if (!tag || tag.startsWith("_")) continue;
     unique.add(tag);
   }

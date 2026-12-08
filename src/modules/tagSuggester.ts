@@ -162,7 +162,9 @@ async function applyDeferredResults(results: SuggestionResult[]) {
   }
 }
 
-export async function runTagSuggestionForSelectedItems(promptProfileId: string) {
+export async function runTagSuggestionForSelectedItems(
+  promptProfileId: string,
+) {
   const config = getRuntimeConfig(promptProfileId);
   const configErrors = validateRuntimeConfig(config);
 
@@ -360,11 +362,7 @@ function populateBatchTagDeletionMenu(popup: XUL.MenuPopup) {
 
   if (tagUsage.length === 0) {
     popup.append(
-      createMenuItem(
-        doc,
-        getString("menuitem-delete-tags-empty"),
-        true,
-      ),
+      createMenuItem(doc, getString("menuitem-delete-tags-empty"), true),
     );
     return;
   }
@@ -388,17 +386,15 @@ function populateBatchTagDeletionMenu(popup: XUL.MenuPopup) {
   }
 }
 
-function createMenuItem(
-  doc: Document,
-  label: string,
-  disabled: boolean,
-) {
+function createMenuItem(doc: Document, label: string, disabled: boolean) {
   const xulDocument = doc as Document & {
     createXULElement?: (tagName: string) => Element;
   };
-  const menuItem = (xulDocument.createXULElement
-    ? xulDocument.createXULElement("menuitem")
-    : doc.createElement("menuitem")) as Element;
+  const menuItem = (
+    xulDocument.createXULElement
+      ? xulDocument.createXULElement("menuitem")
+      : doc.createElement("menuitem")
+  ) as Element;
   menuItem.setAttribute("label", label);
   if (disabled) {
     menuItem.setAttribute("disabled", "true");
